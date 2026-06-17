@@ -1,0 +1,48 @@
+```
+START
+
+DO
+
+    Set attempts = 7
+
+    Computer picks a random number between 1 and 100
+
+    Print "Guess the number between 1 and 100"
+
+    WHILE attempts > 0
+
+        Ask user to enter a guess
+
+        IF guess = computer number THEN
+
+            Print "Congratulation! You win!"
+
+            Exit loop
+
+        ELSE
+
+            attempts = attempts - 1
+
+            Print "Wrong gues. Try agian."
+
+            Print "Attemps left: ", attempts
+
+        END IF
+
+    END WHILE
+
+    IF attempts = 0 THEN
+
+        Print "Sorry, you lose. The number was " + computer number
+
+    END IF
+
+
+    Ask user "Do you want to play agian? (yes/no)"
+
+WHILE answer = "yes"
+
+Print "Thanks for playing!"
+
+END
+```
