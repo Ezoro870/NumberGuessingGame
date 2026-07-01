@@ -1,0 +1,55 @@
+--[[
+Name: Elham Rezai
+Date: July 1, 2026
+Program: Number Guessing Game
+
+Description:
+This program generates a random number between 1 and 100.
+The player has 7 attempts to guess the correct number.
+If the player guesses correctly, they win the game.
+If they run out of attempts, the program reveals the correct number.
+After each game, the player can choose to play again or quit.
+]]
+
+-- Number Guessing Game
+math.randomseed(os.time())
+-- Initialize the playAgain variable
+local playAgain = "yes"
+
+-- Main game loop
+while playAgain == "yes" do
+    local attempts = 7 -- Set the number of attempts
+    local computerNumber = math.random(1, 100) -- Generate a random number between 1 and 100
+    local won = false -- Flag to track if the player has won
+
+    print("Guess the number between 1 and 100")
+
+    -- Game loop for guessing
+    while attempts > 0 do
+        io.write("Enter your guess: ")
+        local guess = tonumber(io.read())
+
+        -- Check if the input is a valid number
+        if guess == computerNumber then
+            print("Congratulations! You win!")
+            won = true
+            break
+        else -- Input is not a valid number
+            attempts = attempts - 1
+            print("Wrong guess. Try again.")
+            print("Attempts left: " .. attempts)
+        end
+    end
+
+    -- Check if the player has won or lost
+    if not won then
+        print("Sorry, you lose. The number was " .. computerNumber)
+    end
+
+    -- Ask the player if they want to play again
+    io.write("Do you want to play again? (yes/no): ")
+    playAgain = string.lower(io.read())
+end
+
+-- Thank the player for playing
+print("Thanks for playing!")
